@@ -87,3 +87,55 @@ body .skip:focus{left:8px;top:8px;}
   .demo-figure__head p{font-size:9px;}
   .demo-figure figcaption{font-size:12px;}
 }
+
+
+/* centered, full-width, light demo UI */
+.paper { max-width: none; padding: 0 28px 40px; }
+.paper-titleblock, .paper-section-head, .paper-intro, .paper-summary {
+  max-width: none; text-align: center; margin-left: auto; margin-right: auto;
+}
+.paper-titleblock h1 { margin-left: auto; margin-right: auto; }
+.paper-links { justify-content: center; }
+.paper-intro { max-width: none; }
+.paper-intro p { max-width: 1400px; margin-left: auto; margin-right: auto; }
+.demo-figure { max-width: none; width: 100%; }
+.demo-figure__head { text-align: center; }
+.demo-figure figcaption { text-align: center; }
+.paper-summary { max-width: none; text-align: center; }
+.paper-footer { justify-content: center; gap: 24px; }
+.demo-shell { background: #fff; border: 1px solid #d9d4ca; box-shadow: none; }
+.demo-shell .panel { background: #fff; color: #111; }
+.demo-shell .slide { background: #fff; }
+.demo-shell .slide__shade { display: none !important; }
+.demo-shell .slide__center h1,
+.demo-shell .slide__center h2,
+.demo-shell .locate-head h1,
+.demo-shell .restore-head h2 { color: #111; }
+.demo-shell .panel__label,
+.demo-shell .panel__state { color: #222; }
+.demo-shell .panel__state .dot { background: #111; }
+.demo-shell .panel__arrow { background: #fff; color: #222; border-color: #cfc9be; }
+.demo-shell .panel__dots button { background: #cfc9be; }
+.demo-shell .panel__dots button.is-active { background: #111; }
+.demo-shell .slide--record .slide__media img { filter: blur(2px) brightness(.9) saturate(.9); }
+.demo-shell .slide__center--record {
+  background: rgba(255,255,255,.94); border: 1px solid #ddd; border-radius: 6px;
+  padding: 24px 28px; max-width: 780px;
+}
+.demo-shell .record { color: #111; }
+.demo-shell .record__row { border-color: #e2ded6; }
+.demo-shell .record__row dt { color: #666; }
+.demo-shell .record__row dd { color: #111; }
+.demo-shell .record__foot { color: #666; }
+.demo-shell .locate-pane,
+.demo-shell .restore-pane { background: #fff; border-color: #ddd; }
+.demo-shell .locate-pane figcaption,
+.demo-shell .restore-pane figcaption { background: #fff; color: #333; }
+.demo-shell .locate-pane--pred img,
+.demo-shell .locate-pane img[src*="-pane-mask"] { filter: invert(1); }
+.demo-shell .locate-scanline,
+.demo-shell .restore-scanline { background: #111; box-shadow: none; }
+.demo-shell .slide__count { color: #333; }
+@media (max-width: 900px) {
+  .paper { padding: 0 16px 28px; }
+}
