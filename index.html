@@ -47,32 +47,15 @@
 <main id="main" class="paper">
   <article class="paper-article">
     <header class="paper-titleblock">
-      <p class="paper-kicker">VeriOrigin</p>
       <h1>VeriOrigin: Unified Watermarking, Tamper Localization, and Reversible Authentication</h1>
-      <p class="paper-tagline">See the edit. Read the record. Keep the original.</p>
-      <p class="paper-meta">December 2026 · VeriOrigin</p>
-      <p class="paper-links">
-        <a class="paper-btn" href="#demos">Interactive demos <span aria-hidden="true">↓</span></a>
-        <a class="paper-btn" href="https://github.com/veriorigin/veriorigin.github.io">Code <span aria-hidden="true">↗</span></a>
-      </p>
     </header>
 
     <div class="paper-intro">
-      <p>Images are edited, regenerated, and reposted constantly. When a pixel changes, the image no longer tells you where it changed, what it originally showed, or whether the change was authorized. VeriOrigin makes the edit itself part of the image's provenance.</p>
-      <p>VeriOrigin embeds a signed 100-bit record directly into the image, localizes tampered regions at pixel level, and restores the untouched original from the protected image — with no external metadata, side channel, or server. The framework is evaluated on four image domains: medical CT, natural images, remote sensing, and documents.</p>
-      <p>The demos below use the released MarkGuard / MaskGuard samples. Each demo lets you read the embedded record from the protected image (stego), locate the edit in the tampered image (tampered), and recover the original (cover). The localizer reaches F1 0.99+ on the released samples.</p>
+      <p>Images are edited, regenerated, and reposted constantly. When a pixel changes, the image no longer tells you where it changed, what it originally showed, or whether the change was authorized. VeriOrigin makes the edit itself part of the image's provenance. VeriOrigin embeds a signed 100-bit record directly into the image, localizes tampered regions at pixel level, and restores the untouched original from the protected image — with no external metadata, side channel, or server. The framework is evaluated on four image domains: medical CT, natural images, remote sensing, and documents. The demos below use the released MarkGuard / MaskGuard samples. Each demo lets you read the embedded record from the protected image (stego), locate the edit in the tampered image (tampered), and recover the original (cover). The localizer reaches F1 0.99+ on the released samples.</p>
     </div>
 
     <section class="paper-demos" id="demos">
-      <div class="paper-section-head">
-        <h2>Interactive demos</h2>
-        <p>Each demo is the released sample for its domain. Use the arrows or the dots to switch between the protected image, the edit, and the original.</p>
-      </div>
       <figure class="demo-figure" id="demo-medical">
-        <div class="demo-figure__head">
-          <h3><span>1</span> Medical CT</h3>
-          <p>LIDC-IDRI · CT · slice 42 · localisation F1 0.9940 · 16-bit source / 8-bit render</p>
-        </div>
         <div class="demo-shell">
 <section class="panel panel--medical " data-panel="medical" aria-label="Medical CT">
     <div class="panel__track" data-track>
@@ -101,26 +84,21 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/med-pane-cover.png?v=20261126" alt="" />
-                        <figcaption>Original</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/med-pane-tampered.png?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
-                        <figcaption>Tampered</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--residual">
                         <img src="assets/img/med-pane-residual.png?v=20261127" alt="" />
-                        <figcaption>Residual</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/med-pane-mask.png?v=20261126" alt="" />
-                        <figcaption>Mask</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/med-pane-pred.png?v=20261126" alt="" />
-                        <figcaption>Prediction</figcaption>
                       </figure>
           </div>
         </div>
@@ -132,11 +110,9 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/med-pane-stego.png?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
-            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/med-pane-cover.png?v=20261126" alt="" />
-            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>10,517</b> PX</span>
@@ -163,13 +139,8 @@
     </div>
   </section>
         </div>
-        <figcaption><b>Figure 1.</b> Medical CT sample: the protected image (stego) carries the 100-bit record. The second frame is the tampered image given to the localizer; the mask and prediction mark the edited region. The residual is stego − cover; the restoration recovers the cover. Localisation F1 0.9940.</figcaption>
       </figure>
       <figure class="demo-figure" id="demo-natural">
-        <div class="demo-figure__head">
-          <h3><span>2</span> Natural images</h3>
-          <p>TGIF2 · 104782_flux1dev_flux1dev · localisation F1 0.9978 · 8-bit</p>
-        </div>
         <div class="demo-shell">
 <section class="panel panel--natural" data-panel="natural" aria-label="Natural images">
     <div class="panel__track" data-track>
@@ -198,26 +169,21 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/nat-pane-cover.webp?v=20261126" alt="" />
-                        <figcaption>Original</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/nat-pane-tampered.webp?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
-                        <figcaption>Tampered</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--residual">
                         <img src="assets/img/nat-pane-residual.webp?v=20261127" alt="" />
-                        <figcaption>Residual</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/nat-pane-mask.webp?v=20261126" alt="" />
-                        <figcaption>Mask</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/nat-pane-pred.webp?v=20261126" alt="" />
-                        <figcaption>Prediction</figcaption>
                       </figure>
           </div>
         </div>
@@ -229,11 +195,9 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/nat-pane-stego.webp?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
-            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/nat-pane-cover.webp?v=20261126" alt="" />
-            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>56,465</b> PX</span>
@@ -260,13 +224,8 @@
     </div>
   </section>
         </div>
-        <figcaption><b>Figure 2.</b> Natural image sample: the forged image is spliced through its mask. The localizer reaches F1 0.9978; the restoration returns the cover.</figcaption>
       </figure>
       <figure class="demo-figure" id="demo-remote">
-        <div class="demo-figure__head">
-          <h3><span>3</span> Remote sensing</h3>
-          <p>Sentinel-2 L2A · chip 339 · localisation F1 0.9901 · 16-bit source / 8-bit render</p>
-        </div>
         <div class="demo-shell">
 <section class="panel panel--satellite" data-panel="satellite" aria-label="Remote sensing">
     <div class="panel__track" data-track>
@@ -295,26 +254,21 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/sat-pane-cover.webp?v=20261126" alt="" />
-                        <figcaption>Original</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/sat-pane-tampered.webp?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
-                        <figcaption>Tampered</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--residual">
                         <img src="assets/img/sat-pane-residual.webp?v=20261127" alt="" />
-                        <figcaption>Residual</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/sat-pane-mask.webp?v=20261126" alt="" />
-                        <figcaption>Mask</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/sat-pane-pred.webp?v=20261126" alt="" />
-                        <figcaption>Prediction</figcaption>
                       </figure>
           </div>
         </div>
@@ -326,11 +280,9 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/sat-pane-stego.webp?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
-            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/sat-pane-cover.webp?v=20261126" alt="" />
-            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>8,930</b> PX</span>
@@ -357,13 +309,8 @@
     </div>
   </section>
         </div>
-        <figcaption><b>Figure 3.</b> Remote sensing sample: a Sentinel-2 L2A chip; the tampered region is restored original content with a geometric warp. The localizer reaches F1 0.9901.</figcaption>
       </figure>
       <figure class="demo-figure" id="demo-document">
-        <div class="demo-figure__head">
-          <h3><span>4</span> Document images</h3>
-          <p>AIForge-Doc · page 000000437.png · localisation F1 0.9972 · 8-bit</p>
-        </div>
         <div class="demo-shell">
 <section class="panel panel--legal" data-panel="legal" aria-label="Document images">
     <div class="panel__track" data-track>
@@ -392,26 +339,21 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/legal-pane-cover.webp?v=20261126" alt="" />
-                        <figcaption>Original</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/legal-pane-tampered.webp?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
-                        <figcaption>Tampered</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--residual">
                         <img src="assets/img/legal-pane-residual.webp?v=20261127" alt="" />
-                        <figcaption>Residual</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/legal-pane-mask.webp?v=20261126" alt="" />
-                        <figcaption>Mask</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/legal-pane-pred.webp?v=20261126" alt="" />
-                        <figcaption>Prediction</figcaption>
                       </figure>
           </div>
         </div>
@@ -423,11 +365,9 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/legal-pane-stego.webp?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
-            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/legal-pane-cover.webp?v=20261126" alt="" />
-            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>4,681</b> PX</span>
@@ -454,13 +394,7 @@
     </div>
   </section>
         </div>
-        <figcaption><b>Figure 4.</b> Document sample: an AIForge-Doc page; the edited field is localized and the original page is restored. Localisation F1 0.9972.</figcaption>
       </figure>
-    </section>
-
-    <section class="paper-summary">
-      <h2>Summary</h2>
-      <p>VeriOrigin is a unified framework for image watermarking, tamper localization, and reversible authentication. The released samples span four domains and show that a single signed image can reveal where it was edited, what its protected record says, and what the original looked like.</p>
     </section>
 
     <footer class="paper-footer">

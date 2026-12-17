@@ -47,32 +47,15 @@
 <main id="main" class="paper">
   <article class="paper-article">
     <header class="paper-titleblock">
-      <p class="paper-kicker">VeriOrigin / 归源</p>
       <h1>VeriOrigin：图像水印、篡改定位与可逆认证</h1>
-      <p class="paper-tagline">看见改动，读取记录，保留原图。</p>
-      <p class="paper-meta">2026 年 12 月 · VeriOrigin</p>
-      <p class="paper-links">
-        <a class="paper-btn" href="#demos">交互演示 <span aria-hidden="true">↓</span></a>
-        <a class="paper-btn" href="https://github.com/veriorigin/veriorigin.github.io">Code <span aria-hidden="true">↗</span></a>
-      </p>
     </header>
 
     <div class="paper-intro">
-      <p>图像正在被不断编辑、重生成和转发。当一个像素被改动后，图像本身不再告诉你它改在哪里、原本是什么，以及这次改动是否被授权。VeriOrigin 把“改动”变成图像溯源的一部分。</p>
-      <p>VeriOrigin 直接在图像中嵌入带签名的 100 位记录，在像素级定位被篡改的区域，并从受保护图像中恢复未改动的原图——不需要外部元数据、旁路信道或服务器。该框架在四类图像上评估：医学 CT、自然图像、遥感影像和文档图像。</p>
-      <p>下面的演示使用已发布的 MarkGuard / MaskGuard 样本。每个演示都可以读取受保护图像（stego）中的嵌入记录，在篡改图像（tampered）中定位改动，并恢复原图（cover）。在已发布样本上，定位器达到 F1 0.99+。</p>
+      <p>图像正在被不断编辑、重生成和转发。当一个像素被改动后，图像本身不再告诉你它改在哪里、原本是什么，以及这次改动是否被授权。VeriOrigin 把“改动”变成图像溯源的一部分。 VeriOrigin 直接在图像中嵌入带签名的 100 位记录，在像素级定位被篡改的区域，并从受保护图像中恢复未改动的原图——不需要外部元数据、旁路信道或服务器。该框架在四类图像上评估：医学 CT、自然图像、遥感影像和文档图像。 下面的演示使用已发布的 MarkGuard / MaskGuard 样本。每个演示都可以读取受保护图像（stego）中的嵌入记录，在篡改图像（tampered）中定位改动，并恢复原图（cover）。在已发布样本上，定位器达到 F1 0.99+。</p>
     </div>
 
     <section class="paper-demos" id="demos">
-      <div class="paper-section-head">
-        <h2>交互演示</h2>
-        <p>每个演示都是该领域的已发布样本。用左右箭头或圆点，在受保护图像、篡改检测和原图之间切换。</p>
-      </div>
       <figure class="demo-figure" id="demo-medical">
-        <div class="demo-figure__head">
-          <h3><span>1</span> 医学 CT</h3>
-          <p>LIDC-IDRI · CT · 切片 42 · 定位 F1 0.9940 · 16 位源图 / 8 位显示</p>
-        </div>
         <div class="demo-shell">
 <section class="panel panel--medical " data-panel="medical" aria-label="医学 CT">
     <div class="panel__track" data-track>
@@ -101,26 +84,21 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/med-pane-cover.png?v=20261126" alt="" />
-                        <figcaption>原图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/med-pane-tampered.png?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
-                        <figcaption>篡改图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--residual">
                         <img src="assets/img/med-pane-residual.png?v=20261127" alt="" />
-                        <figcaption>嵌入残差</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/med-pane-mask.png?v=20261126" alt="" />
-                        <figcaption>掩膜</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/med-pane-pred.png?v=20261126" alt="" />
-                        <figcaption>预测掩膜</figcaption>
                       </figure>
           </div>
         </div>
@@ -132,11 +110,9 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/med-pane-stego.png?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
-            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/med-pane-cover.png?v=20261126" alt="" />
-            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>10,517</b> 像素</span>
@@ -163,13 +139,8 @@
     </div>
   </section>
         </div>
-        <figcaption><b>Figure 1.</b> 医学 CT 样本：受保护图像（stego）中载有 100 位记录；第二幅是输入定位器的篡改图像；mask 和 prediction 标出改动区域；residual 是 stego − cover；还原页恢复原图。定位 F1 0.9940。</figcaption>
       </figure>
       <figure class="demo-figure" id="demo-natural">
-        <div class="demo-figure__head">
-          <h3><span>2</span> 自然图像</h3>
-          <p>TGIF2 · 104782_flux1dev_flux1dev · 定位 F1 0.9978 · 8 位</p>
-        </div>
         <div class="demo-shell">
 <section class="panel panel--natural" data-panel="natural" aria-label="自然图像">
     <div class="panel__track" data-track>
@@ -198,26 +169,21 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/nat-pane-cover.webp?v=20261126" alt="" />
-                        <figcaption>原图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/nat-pane-tampered.webp?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
-                        <figcaption>篡改图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--residual">
                         <img src="assets/img/nat-pane-residual.webp?v=20261127" alt="" />
-                        <figcaption>嵌入残差</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/nat-pane-mask.webp?v=20261126" alt="" />
-                        <figcaption>掩膜</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/nat-pane-pred.webp?v=20261126" alt="" />
-                        <figcaption>预测掩膜</figcaption>
                       </figure>
           </div>
         </div>
@@ -229,11 +195,9 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/nat-pane-stego.webp?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
-            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/nat-pane-cover.webp?v=20261126" alt="" />
-            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>56,465</b> 像素</span>
@@ -260,13 +224,8 @@
     </div>
   </section>
         </div>
-        <figcaption><b>Figure 2.</b> 自然图像样本：伪造图像通过其 mask 拼接；定位器 F1 0.9978；还原页恢复 cover。</figcaption>
       </figure>
       <figure class="demo-figure" id="demo-remote">
-        <div class="demo-figure__head">
-          <h3><span>3</span> 遥感影像</h3>
-          <p>Sentinel-2 L2A · 芯片 339 · 定位 F1 0.9901 · 16 位源图 / 8 位显示</p>
-        </div>
         <div class="demo-shell">
 <section class="panel panel--satellite" data-panel="satellite" aria-label="遥感影像">
     <div class="panel__track" data-track>
@@ -295,26 +254,21 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/sat-pane-cover.webp?v=20261126" alt="" />
-                        <figcaption>原图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/sat-pane-tampered.webp?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
-                        <figcaption>篡改图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--residual">
                         <img src="assets/img/sat-pane-residual.webp?v=20261127" alt="" />
-                        <figcaption>嵌入残差</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/sat-pane-mask.webp?v=20261126" alt="" />
-                        <figcaption>掩膜</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/sat-pane-pred.webp?v=20261126" alt="" />
-                        <figcaption>预测掩膜</figcaption>
                       </figure>
           </div>
         </div>
@@ -326,11 +280,9 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/sat-pane-stego.webp?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
-            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/sat-pane-cover.webp?v=20261126" alt="" />
-            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>8,930</b> 像素</span>
@@ -357,13 +309,8 @@
     </div>
   </section>
         </div>
-        <figcaption><b>Figure 3.</b> 遥感样本：Sentinel-2 L2A 芯片；篡改区域是原始内容恢复后叠加几何形变；定位器 F1 0.9901。</figcaption>
       </figure>
       <figure class="demo-figure" id="demo-document">
-        <div class="demo-figure__head">
-          <h3><span>4</span> 文档图像</h3>
-          <p>AIForge-Doc · 页面 000000437.png · 定位 F1 0.9972 · 8 位</p>
-        </div>
         <div class="demo-shell">
 <section class="panel panel--legal" data-panel="legal" aria-label="文档图像">
     <div class="panel__track" data-track>
@@ -392,26 +339,21 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/legal-pane-cover.webp?v=20261126" alt="" />
-                        <figcaption>原图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/legal-pane-tampered.webp?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
-                        <figcaption>篡改图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--residual">
                         <img src="assets/img/legal-pane-residual.webp?v=20261127" alt="" />
-                        <figcaption>嵌入残差</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/legal-pane-mask.webp?v=20261126" alt="" />
-                        <figcaption>掩膜</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/legal-pane-pred.webp?v=20261126" alt="" />
-                        <figcaption>预测掩膜</figcaption>
                       </figure>
           </div>
         </div>
@@ -423,11 +365,9 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/legal-pane-stego.webp?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
-            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/legal-pane-cover.webp?v=20261126" alt="" />
-            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>4,681</b> 像素</span>
@@ -454,13 +394,7 @@
     </div>
   </section>
         </div>
-        <figcaption><b>Figure 4.</b> 文档样本：AIForge-Doc 页面；定位被改字段并恢复原始页面。定位 F1 0.9972。</figcaption>
       </figure>
-    </section>
-
-    <section class="paper-summary">
-      <h2>总结</h2>
-      <p>VeriOrigin 是一个统一的图像水印、篡改定位与可逆认证框架。已发布样本覆盖四个领域，展示了一张带签名的图像如何同时揭示它改在哪里、记录了什么，以及原图是什么。</p>
     </section>
 
     <footer class="paper-footer">

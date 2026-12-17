@@ -139,3 +139,11 @@ body .skip:focus{left:8px;top:8px;}
 @media (max-width: 900px) {
   .paper { padding: 0 16px 28px; }
 }
+
+
+/* minimal: no demo panel labels, tighter vertical rhythm */
+.demo-shell .panel__label { display: none !important; }
+.demo-figure { margin-bottom: 34px; }
+.paper-article { padding-top: 44px; }
+.paper-intro { margin-top: 0; }
+.paper-demos { padding-top: 30px; }
