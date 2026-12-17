@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" as="image" href="assets/img/med-pane-tampered.png?v=20261126" />
 <link rel="stylesheet" href="assets/css/style.css?v=20261129" />
-<link rel="stylesheet" href="assets/css/paper.css?v=20261202" />
+<link rel="stylesheet" href="assets/css/paper.css?v=20261202b" />
 </head>
 <body data-paper
   data-extracted="EXTRACTED"
@@ -38,38 +38,43 @@
     </a>
     <nav class="paper-nav" aria-label="Main">
       <a href="#demos">Demos</a>
-      <a href="https://github.com/veriorigin/veriorigin.github.io">GitHub</a>
+      <a href="https://github.com/veriorigin/veriorigin.github.io">Code</a>
       <span class="paper-lang"><a href="index.html" class="is-active" aria-current="page">EN</a><a href="zh.html">中文</a></span>
     </nav>
   </div>
 </header>
 
 <main id="main" class="paper">
-  <section class="paper-hero">
-    <p class="paper-kicker">VeriOrigin</p>
-    <h1>VeriOrigin: Unified Watermarking, Tamper Localization, and Reversible Authentication</h1>
-    <p class="paper-subtitle">See the edit. Read the record. Keep the original.</p>
-    <p class="paper-authors">Chen Jiale</p>
-    <p class="paper-affiliation">VeriOrigin</p>
+  <article class="paper-article">
+    <header class="paper-titleblock">
+      <p class="paper-kicker">VeriOrigin</p>
+      <h1>VeriOrigin: Unified Watermarking, Tamper Localization, and Reversible Authentication</h1>
+      <p class="paper-tagline">See the edit. Read the record. Keep the original.</p>
+      <p class="paper-authors">Chen Jiale</p>
+      <p class="paper-meta">December 2026 · VeriOrigin</p>
+      <p class="paper-links">
+        <a class="paper-btn" href="#demos">Interactive demos <span aria-hidden="true">↓</span></a>
+        <a class="paper-btn" href="https://github.com/veriorigin/veriorigin.github.io">Code <span aria-hidden="true">↗</span></a>
+      </p>
+    </header>
+
     <div class="paper-intro">
       <p>Images are edited, regenerated, and reposted constantly. When a pixel changes, the image no longer tells you where it changed, what it originally showed, or whether the change was authorized. VeriOrigin makes the edit itself part of the image's provenance.</p>
       <p>VeriOrigin embeds a signed 100-bit record directly into the image, localizes tampered regions at pixel level, and restores the untouched original from the protected image — with no external metadata, side channel, or server. The framework is evaluated on four image domains: medical CT, natural images, remote sensing, and documents.</p>
       <p>The demos below use the released MarkGuard / MaskGuard samples. Each demo lets you read the embedded record from the protected image (stego), locate the edit in the tampered image (tampered), and recover the original (cover). The localizer reaches F1 0.99+ on the released samples.</p>
     </div>
-    <p class="paper-links"><a href="#demos">Interactive demos ↓</a><a href="https://github.com/veriorigin/veriorigin.github.io">GitHub</a></p>
-  </section>
 
-  <section class="paper-demos" id="demos">
-    <div class="paper-section-head">
-      <h2>Interactive demos</h2>
-      <p>Each demo is the released sample for its domain. Use the arrows or the dots to switch between the protected image, the edit, and the original.</p>
-    </div>
-    <section class="demo" id="demo-medical">
-      <div class="demo__head">
-        <h3>Medical CT</h3>
-        <p>LIDC-IDRI · CT · slice 42 · localisation F1 0.9940 · 16-bit source / 8-bit render</p>
+    <section class="paper-demos" id="demos">
+      <div class="paper-section-head">
+        <h2>Interactive demos</h2>
+        <p>Each demo is the released sample for its domain. Use the arrows or the dots to switch between the protected image, the edit, and the original.</p>
       </div>
-      <div class="demo-shell">
+      <figure class="demo-figure" id="demo-medical">
+        <div class="demo-figure__head">
+          <h3><span>1</span> Medical CT</h3>
+          <p>LIDC-IDRI · CT · slice 42 · localisation F1 0.9940 · 16-bit source / 8-bit render</p>
+        </div>
+        <div class="demo-shell">
 <section class="panel panel--medical " data-panel="medical" aria-label="Medical CT">
     <div class="panel__track" data-track>
       <article class="slide slide--record" data-slide="record">
@@ -158,14 +163,15 @@
       <button data-go="2" aria-label="Original"></button>
     </div>
   </section>
-      </div>
-    </section>
-    <section class="demo" id="demo-nat">
-      <div class="demo__head">
-        <h3>Natural images</h3>
-        <p>TGIF2 · 104782_flux1dev_flux1dev · localisation F1 0.9978 · 8-bit</p>
-      </div>
-      <div class="demo-shell">
+        </div>
+        <figcaption><b>Figure 1.</b> Medical CT sample: the protected image (stego) carries the 100-bit record. The second frame is the tampered image given to the localizer; the mask and prediction mark the edited region. The residual is stego − cover; the restoration recovers the cover. Localisation F1 0.9940.</figcaption>
+      </figure>
+      <figure class="demo-figure" id="demo-natural">
+        <div class="demo-figure__head">
+          <h3><span>2</span> Natural images</h3>
+          <p>TGIF2 · 104782_flux1dev_flux1dev · localisation F1 0.9978 · 8-bit</p>
+        </div>
+        <div class="demo-shell">
 <section class="panel panel--natural" data-panel="natural" aria-label="Natural images">
     <div class="panel__track" data-track>
       <article class="slide slide--record" data-slide="record">
@@ -254,14 +260,15 @@
       <button data-go="2" aria-label="Original"></button>
     </div>
   </section>
-      </div>
-    </section>
-    <section class="demo" id="demo-sat">
-      <div class="demo__head">
-        <h3>Remote sensing</h3>
-        <p>Sentinel-2 L2A · chip 339 · localisation F1 0.9901 · 16-bit source / 8-bit render</p>
-      </div>
-      <div class="demo-shell">
+        </div>
+        <figcaption><b>Figure 2.</b> Natural image sample: the forged image is spliced through its mask. The localizer reaches F1 0.9978; the restoration returns the cover.</figcaption>
+      </figure>
+      <figure class="demo-figure" id="demo-remote">
+        <div class="demo-figure__head">
+          <h3><span>3</span> Remote sensing</h3>
+          <p>Sentinel-2 L2A · chip 339 · localisation F1 0.9901 · 16-bit source / 8-bit render</p>
+        </div>
+        <div class="demo-shell">
 <section class="panel panel--satellite" data-panel="satellite" aria-label="Remote sensing">
     <div class="panel__track" data-track>
       <article class="slide slide--record" data-slide="record">
@@ -350,14 +357,15 @@
       <button data-go="2" aria-label="Original"></button>
     </div>
   </section>
-      </div>
-    </section>
-    <section class="demo" id="demo-legal">
-      <div class="demo__head">
-        <h3>Document images</h3>
-        <p>AIForge-Doc · page 000000437.png · localisation F1 0.9972 · 8-bit</p>
-      </div>
-      <div class="demo-shell">
+        </div>
+        <figcaption><b>Figure 3.</b> Remote sensing sample: a Sentinel-2 L2A chip; the tampered region is restored original content with a geometric warp. The localizer reaches F1 0.9901.</figcaption>
+      </figure>
+      <figure class="demo-figure" id="demo-document">
+        <div class="demo-figure__head">
+          <h3><span>4</span> Document images</h3>
+          <p>AIForge-Doc · page 000000437.png · localisation F1 0.9972 · 8-bit</p>
+        </div>
+        <div class="demo-shell">
 <section class="panel panel--legal" data-panel="legal" aria-label="Document images">
     <div class="panel__track" data-track>
       <article class="slide slide--record" data-slide="record">
@@ -446,14 +454,21 @@
       <button data-go="2" aria-label="Original"></button>
     </div>
   </section>
-      </div>
+        </div>
+        <figcaption><b>Figure 4.</b> Document sample: an AIForge-Doc page; the edited field is localized and the original page is restored. Localisation F1 0.9972.</figcaption>
+      </figure>
     </section>
-  </section>
 
-  <footer class="paper-footer">
-    <span>© 2026 VeriOrigin</span>
-    <span><a href="https://github.com/veriorigin/veriorigin.github.io">GitHub</a></span>
-  </footer>
+    <section class="paper-summary">
+      <h2>Summary</h2>
+      <p>VeriOrigin is a unified framework for image watermarking, tamper localization, and reversible authentication. The released samples span four domains and show that a single signed image can reveal where it was edited, what its protected record says, and what the original looked like.</p>
+    </section>
+
+    <footer class="paper-footer">
+      <span>© 2026 VeriOrigin</span>
+      <span><a href="https://github.com/veriorigin/veriorigin.github.io">GitHub</a></span>
+    </footer>
+  </article>
 </main>
 
 <script src="assets/js/scenes.js?v=20261202" defer></script>
