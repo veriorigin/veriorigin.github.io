@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>VeriOrigin：图像水印、篡改定位与可逆认证</title>
-<meta name="description" content="VeriOrigin — image watermarking, tamper localization, and reversible authentication." />
-<meta name="theme-color" content="#ffffff" />
-<meta property="og:title" content="VeriOrigin：图像水印、篡改定位与可逆认证" />
-<meta property="og:description" content="See the edit. Read the record. Keep the original." />
+<title>归源 — 看见改动。读取记录。保留原图。</title>
+<meta name="description" content="看见图像被改动的确切位置，读取图像里的记录，取回未被修改的原图。" />
+<meta name="theme-color" content="#08080a" />
+<meta property="og:title" content="归源 — 看见改动。读取记录。保留原图。" />
+<meta property="og:description" content="医学 CT。自然图像。遥感影像。文档图像。" />
 <meta property="og:type" content="website" />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin />
+
 <link rel="preload" as="image" href="assets/img/med-pane-tampered.png?v=20261126" />
 <link rel="stylesheet" href="assets/css/style.css?v=20261129" />
-<link rel="stylesheet" href="assets/css/paper.css?v=20261202b" />
 </head>
-<body data-paper
+<body
   data-extracted="已提取"
   data-scanning="扫描中"
   data-regions="发现改动"
@@ -23,41 +24,30 @@
   data-exact="完全一致"
   data-px="像素">
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">跳到正文</a>
 
-<header class="paper-header">
-  <div class="paper-header__inner">
-    <a class="paper-brand" href="index.html" aria-label="VeriOrigin home">
+<header class="header" data-header>
+  <div class="header__inner">
+    <a class="brand" href="zh.html" aria-label="归源首页">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <path d="M16 1.2 28.8 8.5v15L16 30.8 3.2 23.5v-15L16 1.2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" opacity=".68"/>
-        <path d="M16 3 26.2 6.6v7.9c0 7-4.3 12.4-10.2 15.6C10.1 26.1 5.8 21.5 5.8 14.5V6.6L16 3Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" opacity=".86"/>
+        <path d="M16 3 26.2 6.6v7.9c0 7-4.3 11.6-10.2 14.4C10.1 26.1 5.8 21.5 5.8 14.5V6.6L16 3Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" opacity=".86"/>
         <path d="M16 9.2v13.6" stroke="#F26D6D" stroke-width="2.6" stroke-linecap="round"/>
         <path d="M9.2 16h13.6" stroke="#5B8CFF" stroke-width="2.6" stroke-linecap="round"/>
       </svg>
-      <span>VeriOrigin</span>
+      <span>归源</span><em class="brand__en">VeriOrigin</em>
     </a>
-    <nav class="paper-nav" aria-label="Main">
-      <a href="#demos">演示</a>
-      <a href="https://github.com/veriorigin/veriorigin.github.io">Code</a>
-      <span class="paper-lang"><a href="index.html">EN</a><a href="zh.html" class="is-active" aria-current="page">中文</a></span>
+    <nav class="header__nav" aria-label="主导航">
+      <span class="lang">
+        <a href="index.html">EN</a><i></i><a href="zh.html" class="is-active" aria-current="page">中文</a>
+      </span>
     </nav>
   </div>
 </header>
 
-<main id="main" class="paper">
-  <article class="paper-article">
-    <header class="paper-titleblock">
-      <h1>VeriOrigin：图像水印、篡改定位与可逆认证</h1>
-    </header>
-
-    <div class="paper-intro">
-      <p>图像正在被不断编辑、重生成和转发。当一个像素被改动后，图像本身不再告诉你它改在哪里、原本是什么，以及这次改动是否被授权。VeriOrigin 把“改动”变成图像溯源的一部分。 VeriOrigin 直接在图像中嵌入带签名的 100 位记录，在像素级定位被篡改的区域，并从受保护图像中恢复未改动的原图——不需要外部元数据、旁路信道或服务器。该框架在四类图像上评估：医学 CT、自然图像、遥感影像和文档图像。 下面的演示使用已发布的 MarkGuard / MaskGuard 样本。每个演示都可以读取受保护图像（stego）中的嵌入记录，在篡改图像（tampered）中定位改动，并恢复原图（cover）。在已发布样本上，定位器达到 F1 0.99+。</p>
-    </div>
-
-    <section class="paper-demos" id="demos">
-      <figure class="demo-figure" id="demo-medical">
-        <div class="demo-shell">
-<section class="panel panel--medical " data-panel="medical" aria-label="医学 CT">
+<main id="main">
+  <!-- 01 · 医学 CT -->
+  <section class="panel panel--medical panel--first" data-panel="medical" aria-label="医学 CT">
     <div class="panel__track" data-track>
       <article class="slide slide--record" data-slide="record">
                 <div class="slide__media"><img src="assets/img/med-record.png?v=20261126" alt="" /></div>
@@ -69,7 +59,6 @@
             <div class="record__row"><dt>来源</dt><dd>LIDC-IDRI</dd></div>
             <div class="record__row"><dt>模态</dt><dd>CT</dd></div>
             <div class="record__row"><dt>切片</dt><dd>42</dd></div>
-            <div class="record__row"><dt>位深</dt><dd>16 位源图 · 8 位显示</dd></div>
             <div class="record__row"><dt>载荷</dt><dd>100 位</dd></div>
             <div class="record__row"><dt>定位 F1</dt><dd>0.9940</dd></div>
             <div class="record__row"><dt>掩膜</dt><dd>不规则</dd></div>
@@ -84,21 +73,26 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/med-pane-cover.png?v=20261126" alt="" />
+                        <figcaption>原图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/med-pane-tampered.png?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
+                        <figcaption>篡改图</figcaption>
                       </figure>
-            <figure class="locate-pane locate-pane--residual">
+            <figure class="locate-pane">
                         <img src="assets/img/med-pane-residual.png?v=20261127" alt="" />
+                        <figcaption>嵌入残差</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/med-pane-mask.png?v=20261126" alt="" />
+                        <figcaption>掩膜</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/med-pane-pred.png?v=20261126" alt="" />
+                        <figcaption>预测掩膜</figcaption>
                       </figure>
           </div>
         </div>
@@ -110,9 +104,11 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/med-pane-stego.png?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
+            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/med-pane-cover.png?v=20261126" alt="" />
+            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>10,517</b> 像素</span>
@@ -138,11 +134,9 @@
       <button data-go="2" aria-label="原图"></button>
     </div>
   </section>
-        </div>
-      </figure>
-      <figure class="demo-figure" id="demo-natural">
-        <div class="demo-shell">
-<section class="panel panel--natural" data-panel="natural" aria-label="自然图像">
+
+  <!-- 02 · 自然图像 -->
+  <section class="panel panel--natural" data-panel="natural" aria-label="自然图像">
     <div class="panel__track" data-track>
       <article class="slide slide--record" data-slide="record">
                 <div class="slide__media"><img src="assets/img/nat-record.webp?v=20261126" alt="" /></div>
@@ -153,7 +147,6 @@
           <dl class="record">
             <div class="record__row"><dt>来源</dt><dd>TGIF2</dd></div>
             <div class="record__row"><dt>样本</dt><dd>104782</dd></div>
-            <div class="record__row"><dt>位深</dt><dd>8 位</dd></div>
             <div class="record__row"><dt>编辑</dt><dd>flux1dev</dd></div>
             <div class="record__row"><dt>载荷</dt><dd>100 位</dd></div>
             <div class="record__row"><dt>定位 F1</dt><dd>0.9978</dd></div>
@@ -169,21 +162,26 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/nat-pane-cover.webp?v=20261126" alt="" />
+                        <figcaption>原图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/nat-pane-tampered.webp?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
+                        <figcaption>篡改图</figcaption>
                       </figure>
-            <figure class="locate-pane locate-pane--residual">
+            <figure class="locate-pane">
                         <img src="assets/img/nat-pane-residual.webp?v=20261127" alt="" />
+                        <figcaption>嵌入残差</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/nat-pane-mask.webp?v=20261126" alt="" />
+                        <figcaption>掩膜</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/nat-pane-pred.webp?v=20261126" alt="" />
+                        <figcaption>预测掩膜</figcaption>
                       </figure>
           </div>
         </div>
@@ -195,9 +193,11 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/nat-pane-stego.webp?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
+            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/nat-pane-cover.webp?v=20261126" alt="" />
+            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>56,465</b> 像素</span>
@@ -223,11 +223,9 @@
       <button data-go="2" aria-label="原图"></button>
     </div>
   </section>
-        </div>
-      </figure>
-      <figure class="demo-figure" id="demo-remote">
-        <div class="demo-shell">
-<section class="panel panel--satellite" data-panel="satellite" aria-label="遥感影像">
+
+  <!-- 03 · 遥感影像 -->
+  <section class="panel panel--satellite" data-panel="satellite" aria-label="遥感影像">
     <div class="panel__track" data-track>
       <article class="slide slide--record" data-slide="record">
                 <div class="slide__media"><img src="assets/img/sat-record.webp?v=20261126" alt="" /></div>
@@ -238,7 +236,6 @@
           <dl class="record">
             <div class="record__row"><dt>来源</dt><dd>Sentinel-2 L2A</dd></div>
             <div class="record__row"><dt>芯片</dt><dd>339</dd></div>
-            <div class="record__row"><dt>位深</dt><dd>16 位源图 · 8 位显示</dd></div>
             <div class="record__row"><dt>载荷</dt><dd>100 位</dd></div>
             <div class="record__row"><dt>定位 F1</dt><dd>0.9901</dd></div>
             <div class="record__row"><dt>掩膜</dt><dd>不规则</dd></div>
@@ -254,21 +251,26 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/sat-pane-cover.webp?v=20261126" alt="" />
+                        <figcaption>原图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/sat-pane-tampered.webp?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
+                        <figcaption>篡改图</figcaption>
                       </figure>
-            <figure class="locate-pane locate-pane--residual">
+            <figure class="locate-pane">
                         <img src="assets/img/sat-pane-residual.webp?v=20261127" alt="" />
+                        <figcaption>嵌入残差</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/sat-pane-mask.webp?v=20261126" alt="" />
+                        <figcaption>掩膜</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/sat-pane-pred.webp?v=20261126" alt="" />
+                        <figcaption>预测掩膜</figcaption>
                       </figure>
           </div>
         </div>
@@ -280,9 +282,11 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/sat-pane-stego.webp?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
+            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/sat-pane-cover.webp?v=20261126" alt="" />
+            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>8,930</b> 像素</span>
@@ -308,11 +312,9 @@
       <button data-go="2" aria-label="原图"></button>
     </div>
   </section>
-        </div>
-      </figure>
-      <figure class="demo-figure" id="demo-document">
-        <div class="demo-shell">
-<section class="panel panel--legal" data-panel="legal" aria-label="文档图像">
+
+  <!-- 04 · 文档图像 -->
+  <section class="panel panel--legal" data-panel="legal" aria-label="文档图像">
     <div class="panel__track" data-track>
       <article class="slide slide--record" data-slide="record">
                 <div class="slide__media"><img src="assets/img/legal-record.webp?v=20261126" alt="" /></div>
@@ -323,7 +325,6 @@
           <dl class="record">
             <div class="record__row"><dt>来源</dt><dd>AIForge-Doc</dd></div>
             <div class="record__row"><dt>页面</dt><dd>000000437.png</dd></div>
-            <div class="record__row"><dt>位深</dt><dd>8 位</dd></div>
             <div class="record__row"><dt>载荷</dt><dd>100 位</dd></div>
             <div class="record__row"><dt>定位 F1</dt><dd>0.9972</dd></div>
             <div class="record__row"><dt>尺寸</dt><dd>512 × 512</dd></div>
@@ -339,21 +340,26 @@
           <div class="locate-row locate-row--top">
             <figure class="locate-pane">
                         <img src="assets/img/legal-pane-cover.webp?v=20261126" alt="" />
+                        <figcaption>原图</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--tampered">
                         <img src="assets/img/legal-pane-tampered.webp?v=20261126" alt="" />
                         <span class="locate-scanline" aria-hidden="true"></span>
+                        <figcaption>篡改图</figcaption>
                       </figure>
-            <figure class="locate-pane locate-pane--residual">
+            <figure class="locate-pane">
                         <img src="assets/img/legal-pane-residual.webp?v=20261127" alt="" />
+                        <figcaption>嵌入残差</figcaption>
                       </figure>
           </div>
           <div class="locate-row locate-row--bottom">
             <figure class="locate-pane">
                         <img src="assets/img/legal-pane-mask.webp?v=20261126" alt="" />
+                        <figcaption>掩膜</figcaption>
                       </figure>
             <figure class="locate-pane locate-pane--pred">
                         <img src="assets/img/legal-pane-pred.webp?v=20261126" alt="" />
+                        <figcaption>预测掩膜</figcaption>
                       </figure>
           </div>
         </div>
@@ -365,9 +371,11 @@
           <figure class="restore-pane restore-pane--stego">
             <img src="assets/img/legal-pane-stego.webp?v=20261126" alt="" />
             <span class="restore-scanline" aria-hidden="true"></span>
+            <figcaption>Stego</figcaption>
           </figure>
           <figure class="restore-pane restore-pane--cover">
             <img src="assets/img/legal-pane-cover.webp?v=20261126" alt="" />
+            <figcaption>Cover</figcaption>
           </figure>
         </div>
         <span class="slide__count" data-count><b>4,681</b> 像素</span>
@@ -393,17 +401,17 @@
       <button data-go="2" aria-label="原图"></button>
     </div>
   </section>
-        </div>
-      </figure>
-    </section>
-
-    <footer class="paper-footer">
-      <span>© 2026 VeriOrigin</span>
-      <span><a href="https://github.com/veriorigin/veriorigin.github.io">GitHub</a></span>
-    </footer>
-  </article>
 </main>
 
-<script src="assets/js/scenes.js?v=20261202" defer></script>
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 归源科技 · VeriOrigin</span>
+    <span class="footer__right">
+      <a href="index.html">EN</a>
+    </span>
+  </div>
+  <div class="footer__credits">图像：LIDC-IDRI（CT）· Sentinel-2 L2A（ESA）· AIForge-Doc · TGIF2；掩膜与文档：VeriOrigin</div>
+</footer>
+<script src="assets/js/scenes.js?v=20261125" defer></script>
 </body>
 </html>

@@ -471,8 +471,7 @@
     requestAnimationFrame(step);
   }
 
-  var paperMode = document.body.hasAttribute('data-paper');
-  if (pageTargets.length > 1 && !paperMode) {
+  if (pageTargets.length > 1) {
     window.addEventListener('wheel', function (e) {
       if (pageAnimating || performance.now() < pageCooldown) { e.preventDefault(); return; }
       e.preventDefault();
